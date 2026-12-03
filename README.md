@@ -1,56 +1,94 @@
-# Welcome to your Expo app 👋
+# Lex Recall
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+An offline spaced-repetition trainer for law students. It drills the connections that viva, exams and moots actually test:
 
-## Get started
+- **Principle → Case**
+- **Case → Ratio**
+- **Section → Subject**
+- **Maxim → Meaning**
 
-1. Install dependencies
+No account, no server, no network. Progress is stored on the device with AsyncStorage.
 
-   ```bash
-   npm install
-   ```
+## Screens
 
-2. Start the app
+| Screen | What it does |
+|---|---|
+| **Today** | Cards due, daily streak, goal progress, subject breakdown |
+| **Review** | Card front → tap to reveal → grade **Again / Good / Easy**; optional **Practice ahead** mode for cards not yet due |
+| **Browse** | Search the full deck and filter by subject |
+| **Stats** | Streak, recall %, reviews, coverage by subject, daily goal, reset |
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Then press `a` (Android), `i` (iOS) or `w` (web).
 
-### Other setup steps
+## Play Store listing
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- **Title (27/30):** Law Flashcards: Cases & BNS
+- **Short description (72/80):** Offline case-law flashcards: landmark cases, ratios, BNS sections & maxims.
+- **Full description, first line:** Stop blanking on case names in viva. Offline spaced-repetition cards for landmark cases, ratios, BNS sections and legal maxims.
 
-## Learn more
+"Lex Recall" stays as the in-app brand. Google Play indexes the title and both descriptions; the icon is not indexed. The package ID is `com.lexlaw` — set before your first upload because it cannot be changed later.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Deck
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+150 seed cards, curated by subject:
 
-## Join the community
+| Subject | Cards |
+|---|---|
+| Constitutional | 50 |
+| Contract | 40 |
+| Criminal (BNS, 2023) | 40 |
+| Maxims | 20 |
 
-Join our community of developers creating universal apps.
+Cards live in [`src/data/cards.ts`](src/data/cards.ts). To add one, append an object with a unique `id`:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```ts
+{
+  id: 'con-62',
+  subject: Subject.Constitutional,
+  type: 'principle_case', // 'principle_case' | 'case_ratio' | 'section' | 'maxim'
+  front: 'The principle you want to recall…',
+  back: 'The case, section or answer…',
+  note: 'Optional context or renumbering note.',
+}
+```
+
+### Accuracy note
+
+Criminal cards use the **Bharatiya Nyaya Sanhita, 2023** section numbers, with the old IPC number in `note`. Contract cards use the **Indian Contract Act, 1872**. Landmark cases use the year of the reported decision. Verify against your own syllabus/bare act before relying on any section number in an exam.
+
+## Scheduling
+
+`src/lib/srs.ts` implements a deliberately small SM-2 variant:
+
+- **Again** — ease drops by 0.2, the card is due again immediately, lapses increase.
+- **Good** — interval grows by the ease factor.
+- **Easy** — interval grows by the ease factor × 1.3, with a small ease bump.
+
+Ease is clamped to 1.3–2.8, intervals to 1–365 days. New cards are due immediately.
+
+## Structure
+
+```
+src/
+  app/            index (Today), review, browse, stats, _layout
+  components/     themed UI, study button, tabs
+  constants/      theme + spacing
+  data/cards.ts   the deck
+  lib/            srs.ts, storage.ts, study-context.tsx
+  types.ts        Card, Progress, Subject, CardType
+```
+
+## Roadmap
+
+- [x] Proper tab icons (SF Symbols on iOS, Material Symbols on Android)
+- [x] "Practice ahead" mode for cards not yet due
+- [ ] Per-subject progress ring / daily review target
+- [ ] Export/import deck as JSON
+- [ ] Expand to Evidence (BSA), CPC, Family and Jurisprudence

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "law-app",
+    "name": "Law Flashcards: Cases & BNS",
     "slug": "law-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,9 +8,11 @@
     "scheme": "lawapp",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.lexlaw",
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.lexlaw",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
