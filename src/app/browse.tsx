@@ -131,6 +131,8 @@ const styles = StyleSheet.create({
   },
   inner: {
     flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
     maxWidth: MaxContentWidth,
     paddingHorizontal: Spacing.four,
     paddingTop: Platform.OS === 'web' ? Spacing.six + Spacing.three : Spacing.five,
