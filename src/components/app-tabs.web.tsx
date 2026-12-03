@@ -6,7 +6,7 @@ import {
   TabTriggerSlotProps,
   TabListProps,
 } from 'expo-router/ui';
-import { Pressable, useColorScheme, View, StyleSheet } from 'react-native';
+import { Pressable, useColorScheme, useWindowDimensions, View, StyleSheet } from 'react-native';
 
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
@@ -28,6 +28,9 @@ export default function AppTabs() {
           <TabTrigger name="browse" href="/browse" asChild>
             <TabButton>Browse</TabButton>
           </TabTrigger>
+          <TabTrigger name="converter" href="/converter" asChild>
+            <TabButton>Convert</TabButton>
+          </TabTrigger>
           <TabTrigger name="stats" href="/stats" asChild>
             <TabButton>Stats</TabButton>
           </TabTrigger>
@@ -38,11 +41,14 @@ export default function AppTabs() {
 }
 
 export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
+  const { width } = useWindowDimensions();
+  const compact = width < 560;
+
   return (
     <Pressable {...props} style={({ pressed }) => pressed && styles.pressed}>
       <ThemedView
         type={isFocused ? 'backgroundSelected' : 'backgroundElement'}
-        style={styles.tabButtonView}>
+        style={[styles.tabButtonView, compact && styles.tabButtonCompact]}>
         <ThemedText type="small" themeColor={isFocused ? 'text' : 'textSecondary'}>
           {children}
         </ThemedText>
@@ -54,11 +60,17 @@ export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps
 export function CustomTabList(props: TabListProps) {
   const scheme = useColorScheme();
   const colors = Colors[scheme === 'unspecified' ? 'light' : scheme];
+  const { width } = useWindowDimensions();
+  const compact = width < 560;
 
   return (
     <View {...props} style={styles.tabListContainer}>
-      <ThemedView type="backgroundElement" style={styles.innerContainer}>
-        <ThemedText type="smallBold" style={styles.brandText}>
+      <ThemedView
+        type="backgroundElement"
+        style={[styles.innerContainer, compact && styles.innerContainerCompact]}>
+        <ThemedText
+          type="smallBold"
+          style={[styles.brandText, compact && styles.brandTextCompact]}>
           Lex Recall
         </ThemedText>
 
@@ -87,8 +99,15 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
     maxWidth: MaxContentWidth,
   },
+  innerContainerCompact: {
+    paddingHorizontal: Spacing.two,
+    gap: Spacing.one,
+  },
   brandText: {
     marginRight: 'auto',
+  },
+  brandTextCompact: {
+    fontSize: 12,
   },
   pressed: {
     opacity: 0.7,
@@ -97,5 +116,8 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.one,
     paddingHorizontal: Spacing.three,
     borderRadius: Spacing.three,
+  },
+  tabButtonCompact: {
+    paddingHorizontal: Spacing.one + 2,
   },
 });

@@ -257,6 +257,8 @@ const styles = StyleSheet.create({
   },
   cardColumn: {
     flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
     maxWidth: MaxContentWidth,
     paddingHorizontal: Spacing.four,
     paddingVertical: Spacing.three,

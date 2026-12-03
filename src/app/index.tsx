@@ -100,6 +100,22 @@ export default function TodayScreen() {
             </ThemedText>
           </ThemedView>
 
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push('/converter')}>
+            <ThemedView type="backgroundElement" style={styles.converterCard}>
+              <ThemedView style={styles.converterText}>
+                <ThemedText type="smallBold">IPC ↔ BNS converter</ThemedText>
+                <ThemedText type="small" themeColor="textSecondary">
+                  Search 302, 420 or 103 to get the other number.
+                </ThemedText>
+              </ThemedView>
+              <ThemedText type="subtitle" themeColor="accent" style={styles.converterArrow}>
+                →
+              </ThemedText>
+            </ThemedView>
+          </Pressable>
+
           <ThemedView style={styles.section}>
             <ThemedText type="subtitle" style={styles.sectionTitle}>
               By subject
@@ -167,6 +183,8 @@ const styles = StyleSheet.create({
   },
   inner: {
     flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
     maxWidth: MaxContentWidth,
     paddingHorizontal: Spacing.four,
     paddingTop: Platform.OS === 'web' ? Spacing.six + Spacing.three : Spacing.five,
@@ -219,6 +237,22 @@ const styles = StyleSheet.create({
   goalFill: {
     height: '100%',
     borderRadius: 3,
+  },
+  converterCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.three,
+    borderRadius: Spacing.three,
+    gap: Spacing.three,
+  },
+  converterText: {
+    flex: 1,
+    gap: 2,
+  },
+  converterArrow: {
+    lineHeight: 34,
   },
   section: {
     gap: Spacing.two,
