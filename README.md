@@ -16,6 +16,7 @@ No account, no server, no network. Progress is stored on the device with AsyncSt
 | **Today** | Cards due, daily streak, goal progress, subject breakdown |
 | **Review** | Card front → tap to reveal → grade **Again / Good / Easy**; optional **Practice ahead** mode for cards not yet due |
 | **Browse** | Search the full deck and filter by subject |
+| **Convert** | IPC ↔ BNS section converter with searchable mapping |
 | **Stats** | Streak, recall %, reviews, coverage by subject, daily goal, reset |
 
 ## Run
@@ -77,10 +78,10 @@ Ease is clamped to 1.3–2.8, intervals to 1–365 days. New cards are due immed
 
 ```
 src/
-  app/            index (Today), review, browse, stats, _layout
+  app/            index (Today), review, browse, converter, stats, _layout
   components/     themed UI, study button, tabs
   constants/      theme + spacing
-  data/cards.ts   the deck
+  data/           cards.ts (the deck), section-map.ts (IPC ↔ BNS)
   lib/            srs.ts, storage.ts, study-context.tsx
   types.ts        Card, Progress, Subject, CardType
 ```
@@ -89,6 +90,7 @@ src/
 
 - [x] Proper tab icons (SF Symbols on iOS, Material Symbols on Android)
 - [x] "Practice ahead" mode for cards not yet due
+- [x] IPC ↔ BNS section converter
 - [ ] Per-subject progress ring / daily review target
 - [ ] Export/import deck as JSON
 - [ ] Expand to Evidence (BSA), CPC, Family and Jurisprudence
