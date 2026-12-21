@@ -71,7 +71,7 @@ export function CustomTabList(props: TabListProps) {
         <ThemedText
           type="smallBold"
           style={[styles.brandText, compact && styles.brandTextCompact]}>
-          Lex Recall
+          Law Flashcards: Cases & BNS
         </ThemedText>
 
         {props.children}

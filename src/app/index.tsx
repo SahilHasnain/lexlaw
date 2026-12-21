@@ -35,7 +35,7 @@ export default function TodayScreen() {
         <ThemedView style={styles.inner}>
           <ThemedView style={styles.header}>
             <ThemedText type="code" themeColor="accent" style={styles.brand}>
-              LEX RECALL
+              LAW FLASHCARDS: CASES & BNS
             </ThemedText>
             <ThemedText type="title">Today</ThemedText>
             <ThemedText themeColor="textSecondary">{todayLabel()}</ThemedText>

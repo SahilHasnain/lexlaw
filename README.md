@@ -1,4 +1,4 @@
-# Lex Recall
+# Law Flashcards: Cases & BNS
 
 An offline spaced-repetition trainer for law students. It drills the connections that viva, exams and moots actually test:
 
@@ -34,7 +34,7 @@ Then press `a` (Android), `i` (iOS) or `w` (web).
 - **Short description (72/80):** Offline case-law flashcards: landmark cases, ratios, BNS sections & maxims.
 - **Full description, first line:** Stop blanking on case names in viva. Offline spaced-repetition cards for landmark cases, ratios, BNS sections and legal maxims.
 
-"Lex Recall" stays as the in-app brand. Google Play indexes the title and both descriptions; the icon is not indexed. The package ID is `com.lexlaw` — set before your first upload because it cannot be changed later.
+The in-app brand matches the Google Play title. Google Play indexes the title and both descriptions; the icon is not indexed. The package ID is `com.lexlaw` — set before your first upload because it cannot be changed later.
 
 ## Deck
 

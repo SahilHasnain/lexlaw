@@ -39,7 +39,7 @@ export default function BrowseScreen() {
         <ThemedView style={styles.inner}>
           <ThemedView style={styles.header}>
             <ThemedText type="code" themeColor="accent" style={styles.brand}>
-              LEX RECALL
+              LAW FLASHCARDS: CASES & BNS
             </ThemedText>
             <ThemedText type="title">Browse</ThemedText>
             <ThemedText themeColor="textSecondary">
